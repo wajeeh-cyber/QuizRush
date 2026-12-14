@@ -9,3 +9,4 @@ Use Node 22+, run `npm ci` and `node build.cjs`. Deploy dist/server/index.js as 
 
 ## Classroom use
 Up to 100 questions and 100 participants per room. Updates poll once per second. Correct answers earn 700–1000 points based on server receipt time. Student access stays in the current tab. Use nicknames. This is a classroom project, without email verification or password recovery. QR images use qrcodejs (MIT).
+ No newline at end of file

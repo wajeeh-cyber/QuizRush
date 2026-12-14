@@ -1,0 +1,5 @@
+const fs=require('fs'),read=f=>fs.readFileSync(f,'utf8')
+fs.mkdirSync('dist/server',{recursive:true});fs.mkdirSync('dist/.openai',{recursive:true})
+fs.cpSync('drizzle','dist/.openai/drizzle',{recursive:true});fs.copyFileSync('.openai/hosting.json','dist/.openai/hosting.json')
+const html=read('index.html').replace('/*QR*/',()=>read('node_modules/qrcodejs/qrcode.min.js')).replace('/*APP*/',()=>read('client.js'))
+fs.writeFileSync('dist/server/index.js','const html='+JSON.stringify(html)+';\n'+read('server.mjs'))
